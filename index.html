@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Débora Cristina Ávila | Nutricionista de Emagrecimento em Belo Horizonte</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description"
+        content="Débora Cristina Ávila - Nutricionista especialista em emagrecimento feminino e reeducação alimentar em Belo Horizonte, MG. Agende sua consulta.">
+    <meta name="keywords"
+        content="Nutricionista, Emagrecimento, Belo Horizonte, Reeducação Alimentar, Nutricionista MG, Saúde da Mulher">
+    <meta name="author" content="Débora Cristina Ávila">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuração de Cores Customizadas (Baseado na paleta de Saúde/Elegância) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            light: '#F4F7F6', // Fundo claro off-white
+                            primary: '#2C4C3B', // Verde escuro elegante (confiança)
+                            accent: '#D4AF37', // Dourado suave (premium/Instagram vibe)
+                            dark: '#1A1A1A', // Texto principal
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Estilos adicionais para animações suaves */
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Ajuste do botão do WhatsApp pulando */
+        @keyframes pulse-whatsapp {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+            }
+
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .whatsapp-btn {
+            animation: pulse-whatsapp 2s infinite;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-brand-dark bg-brand-light antialiased">
+
+    <!-- Header / Navbar -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-sm shadow-sm z-40 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="#" class="font-serif text-2xl font-bold text-brand-primary tracking-tight">
+                        Débora Cristina <span
+                            class="text-brand-accent text-sm block font-sans font-normal uppercase tracking-widest mt-1">Nutricionista</span>
+                    </a>
+                </div>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#inicio"
+                        class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Início</a>
+                    <a href="#sobre" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Sobre
+                        Mim</a>
+                    <a href="#metodo" class="text-gray-600 hover:text-brand-primary font-medium transition-colors">O
+                        Método</a>
+                    <a href="#depoimentos"
+                        class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Depoimentos</a>
+                    <a href="#contato"
+                        class="text-gray-600 hover:text-brand-primary font-medium transition-colors">Contato</a>
+                </nav>
+
+                <!-- CTA Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="https://wa.me/5531998937754?text=Olá,%20gostaria%20de%20agendar%20uma%20consulta."
+                        target="_blank"
+                        class="bg-brand-primary text-white px-6 py-2.5 rounded-full hover:bg-opacity-90 transition-all font-medium shadow-md hover:shadow-lg">
+                        Agendar Consulta
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-600 hover:text-brand-primary focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Panel -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-1">
+                <a href="#inicio"
+                    class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Início</a>
+                <a href="#sobre"
+                    class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Sobre
+                    Mim</a>
+                <a href="#metodo"
+                    class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">O
+                    Método</a>
+                <a href="#depoimentos"
+                    class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Depoimentos</a>
+                <a href="#contato"
+                    class="block px-3 py-3 text-base font-medium text-gray-700 hover:text-brand-primary hover:bg-gray-50 rounded-md">Contato</a>
+                <a href="https://wa.me/5531998937754" target="_blank"
+                    class="block w-full text-center mt-4 bg-brand-primary text-white px-4 py-3 rounded-full font-medium">Agendar
+                    Consulta</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section (Atualizado com Foco em Autoridade) -->
+    <section id="inicio"
+        class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-brand-light overflow-hidden min-h-[90vh] flex items-center">
+        <!-- Elemento decorativo de fundo -->
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-brand-accent/10 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 -ml-20 -mb-20 w-80 h-80 rounded-full bg-brand-primary/5 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+
+                <!-- Texto da Esquerda -->
+                <div class="w-full lg:w-1/2 fade-in pt-10 lg:pt-0">
+                    <div
+                        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 text-brand-primary font-medium text-sm mb-6 border border-brand-primary/20 shadow-sm">
+                        <i class="fas fa-award text-brand-accent text-lg"></i> Há 16 anos emagrecendo mulheres
+                    </div>
+
+                    <h1
+                        class="text-4xl md:text-5xl lg:text-[3.5rem] font-serif font-bold text-gray-900 leading-tight mb-6">
+                        Emagrecimento real para <span class="text-brand-primary relative inline-block">mulheres 35+<svg
+                                class="absolute w-full h-3 -bottom-1 left-0 text-brand-accent/40" viewBox="0 0 100 10"
+                                preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" stroke-width="4"
+                                    fill="transparent" />
+                            </svg></span>
+                    </h1>
+
+                    <p class="text-lg md:text-xl text-gray-700 mb-8 leading-relaxed max-w-xl font-light">
+                        Chega de dietas malucas. Vou te ajudar a <strong
+                            class="font-medium text-brand-primary">controlar a ansiedade alimentar</strong> e acelerar o
+                        seu <strong class="font-medium text-brand-primary">metabolismo</strong> para você conquistar o
+                        corpo que deseja com saúde.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="https://wa.me/5531998937754" target="_blank"
+                            class="bg-brand-primary text-white text-center px-8 py-4 rounded-full text-lg font-medium hover:bg-opacity-90 transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-2 group">
+                            <i class="fab fa-whatsapp text-xl group-hover:scale-110 transition-transform"></i> Agendar
+                            minha consulta
+                        </a>
+                        <a href="#metodo"
+                            class="bg-white text-brand-primary border border-gray-200 text-center px-8 py-4 rounded-full text-lg font-medium hover:bg-gray-50 transition-all">
+                            Como funciona?
+                        </a>
+                    </div>
+
+                    <!-- Trust indicators -->
+                    <div
+                        class="mt-10 flex items-center gap-4 text-sm font-medium text-gray-600 bg-white/50 inline-block px-4 py-2 rounded-lg border border-gray-100">
+                        <div class="flex text-brand-accent text-base">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <span class="border-l border-gray-300 pl-4">Avaliação 5.0 no Google</span>
+                    </div>
+                </div>
+
+                <!-- Imagem de Autoridade da Direita -->
+                <div class="w-full lg:w-1/2 relative fade-in flex justify-center lg:justify-end"
+                    style="animation-delay: 0.2s;">
+                    <!-- Círculo de fundo para destaque -->
+                    <div
+                        class="absolute inset-0 bg-brand-primary/5 rounded-full transform scale-95 translate-x-4 translate-y-4">
+                    </div>
+
+                    <!-- IMAGEM PLACEHOLDER (Substitua o src pela foto oficial da Débora com fundo transparente ou ambiente neutro) -->
+                    <img src="./img1.png" alt="Débora Cristina - Nutricionista"
+                        class="relative z-10 w-[85%] max-w-md lg:max-w-lg rounded-[2rem] shadow-2xl object-cover border-8 border-white h-[500px] lg:h-[600px]">
+
+                    <!-- Badge Flutuante de Autoridade -->
+                    <div class="absolute bottom-10 -left-6 lg:left-0 z-20 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-4 border border-gray-100 animate-bounce"
+                        style="animation-duration: 3s;">
+                        <div
+                            class="bg-brand-accent/20 w-12 h-12 rounded-full flex items-center justify-center text-brand-accent text-xl">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900 text-sm">Foco em</p>
+                            <p class="text-xs text-gray-500 font-medium">Controle da Ansiedade</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sobre Mim Section -->
+    <section id="sobre" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <!-- Imagem Placeholder (Ideal para uma foto de jaleco/rosto) -->
+                <div class="w-full lg:w-5/12 relative">
+                    <div class="absolute -inset-4 bg-brand-primary/10 rounded-3xl transform -rotate-3"></div>
+                    <img src="./img2.png"
+                        alt="Débora Cristina Ávila - Nutricionista"
+                        class="relative rounded-3xl shadow-xl w-full object-cover h-[500px]">
+                    <!-- Badge -->
+                    <div
+                        class="absolute -bottom-6 -right-6 bg-white p-6 rounded-2xl shadow-xl max-w-xs hidden md:block border border-gray-100">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-brand-primary/10 p-3 rounded-full text-brand-primary">
+                                <i class="fas fa-user-md text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">+16 Anos</p>
+                                <p class="text-sm text-gray-500">Transformando vidas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Texto -->
+                <div class="w-full lg:w-1/2">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+                        Muito prazer, sou a <span class="text-brand-primary">Débora Cristina</span>
+                    </h2>
+                    <div class="space-y-4 text-gray-600 text-lg leading-relaxed">
+                        <p>
+                            Com <strong>16 anos de experiência clínica</strong>, meu propósito vai muito além de
+                            prescrever dietas. Meu foco é entender a sua rotina para criar um plano que realmente se
+                            encaixe na sua vida.
+                        </p>
+                        <p>
+                            Sou especializada em <strong>mulheres 35+</strong>. Eu sei que nessa fase o corpo muda, o
+                            metabolismo parece desacelerar e a rotina corrida pode gerar <strong>ansiedade
+                                alimentar</strong>. Meu trabalho é exatamente te ajudar a controlar essas questões sem
+                            terrorismo nutricional.
+                        </p>
+                        <p>
+                            Acredito firmemente que comer não deve ser um ato de culpa, e sim de nutrição e prazer.
+                            Juntas, vamos construir uma nova relação com a comida e reativar o seu metabolismo para um
+                            emagrecimento definitivo.
+                        </p>
+                    </div>
+
+                    <ul class="mt-8 space-y-3">
+                        <li class="flex items-center gap-3 text-gray-800 font-medium">
+                            <i class="fas fa-check-circle text-brand-primary"></i> Controle da ansiedade alimentar
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800 font-medium">
+                            <i class="fas fa-check-circle text-brand-primary"></i> Estratégias para o metabolismo 35+
+                        </li>
+                        <li class="flex items-center gap-3 text-gray-800 font-medium">
+                            <i class="fas fa-check-circle text-brand-primary"></i> 16 anos emagrecendo mulheres
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Serviços / O Método -->
+    <section id="metodo" class="py-24 bg-brand-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="font-serif text-3xl md:text-4xl font-bold text-gray-900 mb-4">Como funciona a consulta?</h2>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-16 text-lg">Um acompanhamento completo pensado para fazer você
+                alcançar seus objetivos sem restrições severas.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div
+                        class="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-primary text-2xl">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Avaliação Completa</h3>
+                    <p class="text-gray-600">Entrevista detalhada sobre seu histórico, exames, rotina, gostos
+                        alimentares e nível de ansiedade. Escuta ativa e acolhimento.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div
+                        class="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-primary text-2xl">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Plano Personalizado</h3>
+                    <p class="text-gray-600">Criação de um cardápio focado na reeducação alimentar, com alimentos que
+                        você gosta, fácil de fazer e que cabe no seu bolso.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+                    <div
+                        class="w-16 h-16 bg-brand-primary/10 rounded-full flex items-center justify-center mx-auto mb-6 text-brand-primary text-2xl">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3">Acompanhamento</h3>
+                    <p class="text-gray-600">Suporte contínuo para ajustes, tira-dúvidas e incentivo diário para
+                        garantir que o emagrecimento seja mantido a longo prazo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos (Do Google Meu Negócio) -->
+    <section id="depoimentos" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <div class="flex justify-center items-center gap-2 mb-4">
+                    <i class="fas fa-star text-brand-accent text-2xl"></i>
+                    <i class="fas fa-star text-brand-accent text-2xl"></i>
+                    <i class="fas fa-star text-brand-accent text-2xl"></i>
+                    <i class="fas fa-star text-brand-accent text-2xl"></i>
+                    <i class="fas fa-star text-brand-accent text-2xl"></i>
+                </div>
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-gray-900">Histórias de Transformação</h2>
+                <p class="text-gray-600 mt-4 text-lg">O que as pacientes dizem sobre o acompanhamento.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Depoimento 1 -->
+                <div class="bg-brand-light p-8 rounded-2xl relative">
+                    <i class="fas fa-quote-left text-brand-primary/20 text-4xl absolute top-6 left-6"></i>
+                    <p class="text-gray-700 italic relative z-10 pt-6">"Débora é uma excelente profissional, tem uma
+                        cuidado especial com a necessidade de cada cliente. Eu estou fazendo uma reeducação alimentar
+                        com ela faz 2 meses e pude perceber a diferença em tudo na minha vida. Eu super recomendo."</p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold">
+                            C</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Cida Souza</h4>
+                            <span class="text-sm text-gray-500">Avaliação Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 2 -->
+                <div class="bg-brand-light p-8 rounded-2xl relative">
+                    <i class="fas fa-quote-left text-brand-primary/20 text-4xl absolute top-6 left-6"></i>
+                    <p class="text-gray-700 italic relative z-10 pt-6">"Através do trabalho e assistência da
+                        nutricionista Débora Cristina, tenho conseguido perder peso e principalmente me reeducar através
+                        de uma alimentação personalizada e equilibrada. O resultado tem trazido benefícios não só para o
+                        meu corpo..."</p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold">
+                            B</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Bárbara Souza</h4>
+                            <span class="text-sm text-gray-500">Avaliação Google</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Depoimento 3 -->
+                <div class="bg-brand-light p-8 rounded-2xl relative">
+                    <i class="fas fa-quote-left text-brand-primary/20 text-4xl absolute top-6 left-6"></i>
+                    <p class="text-gray-700 italic relative z-10 pt-6">"Uma profissional incrível, atenciosa e
+                        extremamente dedicada. Seu cuidado vai muito além da alimentação: é acolhimento, escuta e
+                        incentivo diário. Gratidão por transformar saúde em qualidade de vida."</p>
+                    <div class="mt-6 flex items-center gap-4">
+                        <div
+                            class="w-12 h-12 bg-gray-300 rounded-full flex items-center justify-center text-gray-600 font-bold">
+                            J</div>
+                        <div>
+                            <h4 class="font-bold text-gray-900">Jessicap Marins</h4>
+                            <span class="text-sm text-gray-500">Avaliação Google</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Localização e Contato -->
+    <section id="contato" class="py-24 bg-brand-primary text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+                <!-- Informações -->
+                <div>
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold mb-8">Vamos transformar sua saúde?</h2>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-map-marker-alt text-brand-accent text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Endereço</h4>
+                                <p class="text-white/80">R. Uirapiana - Alípio de Melo<br>Belo Horizonte - MG, 30830-460
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fas fa-clock text-brand-accent text-2xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">Horário de Atendimento</h4>
+                                <p class="text-white/80">Segunda a Sábado: 08:00 às 18:00<br>Domingo: Fechado</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <i class="fab fa-whatsapp text-brand-accent text-3xl mt-1"></i>
+                            <div>
+                                <h4 class="font-bold text-lg mb-1">WhatsApp</h4>
+                                <a href="https://wa.me/5531998937754" target="_blank"
+                                    class="text-white/80 hover:text-white transition-colors block text-xl">(31)
+                                    99893-7754</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10">
+                        <a href="https://wa.me/5531998937754" target="_blank"
+                            class="inline-block bg-brand-accent text-brand-dark px-8 py-4 rounded-full font-bold hover:bg-white transition-colors shadow-lg">
+                            Agendar meu horário
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Google Maps Iframe -->
+                <div
+                    class="h-full min-h-[400px] w-full bg-gray-200 rounded-2xl overflow-hidden shadow-2xl border-4 border-white/10">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3751.46467389104!2d-44.00867318508605!3d-19.89513838661644!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa6957acc044c35%3A0x264b59bccedc65ca!2sNutricionista%20de%20Emagrecimento%20em%20Belo%20Horizonte%20D%C3%A9bora%20Cristina%20%C3%81vila!5e0!3m2!1spt-BR!2sbr!4v1680000000000!5m2!1spt-BR!2sbr"
+                        width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-brand-dark text-white pt-12 pb-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6 border-b border-gray-800 pb-8">
+                <div class="text-center md:text-left">
+                    <span class="font-serif text-2xl font-bold text-white tracking-tight">
+                        Débora Cristina
+                    </span>
+                    <p class="text-gray-400 text-sm mt-1">Nutricionista Especialista em Emagrecimento</p>
+                </div>
+
+                <!-- Redes Sociais -->
+                <div class="flex gap-4">
+                    <a href="https://www.instagram.com/deboracristina.avila/" target="_blank"
+                        class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-accent transition-colors text-white">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/5531998937754" target="_blank"
+                        class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-brand-accent transition-colors text-white">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-6 text-gray-500 text-sm">
+                <p>&copy; 2026 Débora Cristina Ávila. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp (Completamente Redondo e Animado) -->
+    <a href="https://wa.me/5531998937754?text=Olá,%20gostaria%20de%20informações%20sobre%20a%20consulta."
+        target="_blank"
+        class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white w-16 h-16 rounded-full flex items-center justify-center text-3xl shadow-lg hover:bg-[#20bd5a] transition-colors whatsapp-btn"
+        aria-label="Falar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        // Menu Mobile Toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Fechar menu mobile ao clicar em um link
+        const mobileLinks = menu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Efeito sombra no header ao rolar
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body>
+
+</html>
